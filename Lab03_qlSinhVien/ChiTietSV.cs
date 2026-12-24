@@ -1,4 +1,7 @@
-﻿using System;
+﻿using Bai01_qlSinhVien_SQL;
+using Bai01_qlSinhVien_SQL.Models;
+using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -26,14 +29,25 @@ namespace Lab03_qlSinhVien
         public delegate void Trans(Student SV);
         public event Trans? OnTrans;
 
-        public ChiTietSV()
+
+        private readonly Student? _StudEdit;
+
+
+        public ChiTietSV(Student? editingStudent = null)
         {
             InitializeComponent();
-        }
 
-        private void ChiTietSV_Load(object sender, EventArgs e)
-        {
+            _StudEdit = editingStudent;
 
+            if (_StudEdit != null)
+            {
+                txt_MaSV.Text = _StudEdit.MaSV;
+                txt_Name.Text = _StudEdit.Ten;
+                txt_Date.Value = _StudEdit.NgaySinh;
+                bt_Nam.Checked = _StudEdit.GioiTinh == "Nam";
+                txt_Khoa.Text = _StudEdit.Khoa;
+                txt_DiemTB.Text = _StudEdit.DTB.ToString(CultureInfo.CurrentCulture);
+            }
         }
 
         private void bt_Save_Click(object sender, EventArgs e)
@@ -63,5 +77,42 @@ namespace Lab03_qlSinhVien
         {
             this.Close();
         }
+
+        private void bt_ThemKhoa_Click(object sender, EventArgs e)
+        {
+            {
+                using var dlg = new ChiTietKhoa();
+                if (dlg.ShowDialog(this) != DialogResult.OK || string.IsNullOrWhiteSpace(dlg.TenKhoaMoi))
+                    return;
+
+                using var db = new DBContext();
+                var khoaMoi = new Khoa { TenKhoa = dlg.TenKhoaMoi };
+                db.Khoas.Add(khoaMoi);
+                db.SaveChanges();
+
+                LoadKhoaComboBox(khoaMoi.ID);
+            }
+        }
+
+
+        private void LoadKhoaComboBox(int? ID = null)
+        {
+            using var db = new DBContext();
+            var khoas = db.Khoas
+                .AsNoTracking()
+                .OrderBy(k => k.TenKhoa)
+                .ToList();
+
+            txt_Khoa.DataSource = null;
+            txt_Khoa.DisplayMember = nameof(Khoa.TenKhoa);
+            txt_Khoa.ValueMember = nameof(Khoa.ID);
+            txt_Khoa.DataSource = khoas;
+
+            if (ID.HasValue)
+            {
+                txt_Khoa.SelectedValue = ID.Value;
+            }
+        }
+
     }
 }

@@ -33,12 +33,7 @@
             bt_Sua = new Button();
             bt_Xoa = new Button();
             groupBox1 = new GroupBox();
-            txt_MaSV = new DataGridViewTextBoxColumn();
-            txt_Name = new DataGridViewTextBoxColumn();
-            txt_NgaySinh = new DataGridViewTextBoxColumn();
-            txt_Gender = new DataGridViewTextBoxColumn();
-            txt_Khoa = new DataGridViewTextBoxColumn();
-            txt_DiemTB = new DataGridViewTextBoxColumn();
+            bt_Refresh = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             groupBox1.SuspendLayout();
             SuspendLayout();
@@ -48,7 +43,6 @@
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.BackgroundColor = SystemColors.ButtonHighlight;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { txt_MaSV, txt_Name, txt_NgaySinh, txt_Gender, txt_Khoa, txt_DiemTB });
             dataGridView1.GridColor = SystemColors.MenuText;
             dataGridView1.Location = new Point(25, 84);
             dataGridView1.Name = "dataGridView1";
@@ -60,36 +54,47 @@
             // 
             // bt_Them
             // 
-            bt_Them.Location = new Point(56, 36);
+            bt_Them.BackColor = Color.DarkSeaGreen;
+            bt_Them.BackgroundImageLayout = ImageLayout.None;
+            bt_Them.Font = new Font("Sitka Banner", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            bt_Them.ForeColor = SystemColors.ButtonHighlight;
+            bt_Them.Location = new Point(25, 36);
             bt_Them.Name = "bt_Them";
-            bt_Them.Size = new Size(75, 23);
+            bt_Them.Size = new Size(102, 42);
             bt_Them.TabIndex = 17;
-            bt_Them.Text = "Them";
-            bt_Them.UseVisualStyleBackColor = true;
+            bt_Them.Text = "Thêm";
+            bt_Them.UseVisualStyleBackColor = false;
             bt_Them.Click += bt_Them_Click;
             // 
             // bt_Sua
             // 
-            bt_Sua.Location = new Point(211, 36);
+            bt_Sua.BackColor = Color.DodgerBlue;
+            bt_Sua.Font = new Font("Sitka Banner", 12F, FontStyle.Bold);
+            bt_Sua.ForeColor = SystemColors.ControlLightLight;
+            bt_Sua.Location = new Point(185, 36);
             bt_Sua.Name = "bt_Sua";
-            bt_Sua.Size = new Size(75, 23);
+            bt_Sua.Size = new Size(101, 42);
             bt_Sua.TabIndex = 18;
-            bt_Sua.Text = "Sua";
-            bt_Sua.UseVisualStyleBackColor = true;
+            bt_Sua.Text = "Sửa";
+            bt_Sua.UseVisualStyleBackColor = false;
             bt_Sua.Click += bt_Sua_Click;
             // 
             // bt_Xoa
             // 
-            bt_Xoa.Location = new Point(367, 36);
+            bt_Xoa.BackColor = Color.Red;
+            bt_Xoa.Font = new Font("Sitka Banner", 12F, FontStyle.Bold);
+            bt_Xoa.ForeColor = SystemColors.ControlLightLight;
+            bt_Xoa.Location = new Point(378, 36);
             bt_Xoa.Name = "bt_Xoa";
-            bt_Xoa.Size = new Size(75, 23);
+            bt_Xoa.Size = new Size(91, 42);
             bt_Xoa.TabIndex = 19;
-            bt_Xoa.Text = "Xoa";
-            bt_Xoa.UseVisualStyleBackColor = true;
+            bt_Xoa.Text = "Xóa";
+            bt_Xoa.UseVisualStyleBackColor = false;
             bt_Xoa.Click += bt_Xoa_Click;
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(bt_Refresh);
             groupBox1.Controls.Add(bt_Xoa);
             groupBox1.Controls.Add(bt_Sua);
             groupBox1.Controls.Add(bt_Them);
@@ -102,35 +107,18 @@
             groupBox1.Text = "Thong Tin Sinh Vien";
             groupBox1.Enter += groupBox1_Enter;
             // 
-            // txt_MaSV
+            // bt_Refresh
             // 
-            txt_MaSV.HeaderText = "MaSV";
-            txt_MaSV.Name = "txt_MaSV";
-            // 
-            // txt_Name
-            // 
-            txt_Name.HeaderText = "Họ Và Tên";
-            txt_Name.Name = "txt_Name";
-            // 
-            // txt_NgaySinh
-            // 
-            txt_NgaySinh.HeaderText = "Ngày Sinh";
-            txt_NgaySinh.Name = "txt_NgaySinh";
-            // 
-            // txt_Gender
-            // 
-            txt_Gender.HeaderText = "Giới Tính";
-            txt_Gender.Name = "txt_Gender";
-            // 
-            // txt_Khoa
-            // 
-            txt_Khoa.HeaderText = "Khoa";
-            txt_Khoa.Name = "txt_Khoa";
-            // 
-            // txt_DiemTB
-            // 
-            txt_DiemTB.HeaderText = "Điểm Trung Bình";
-            txt_DiemTB.Name = "txt_DiemTB";
+            bt_Refresh.BackColor = Color.LightGray;
+            bt_Refresh.Font = new Font("Sitka Banner", 12F, FontStyle.Bold);
+            bt_Refresh.ForeColor = SystemColors.ControlLightLight;
+            bt_Refresh.Location = new Point(569, 36);
+            bt_Refresh.Name = "bt_Refresh";
+            bt_Refresh.Size = new Size(91, 42);
+            bt_Refresh.TabIndex = 20;
+            bt_Refresh.Text = "Làm Mới";
+            bt_Refresh.UseVisualStyleBackColor = false;
+            bt_Refresh.Click += bt_Refresh_Click;
             // 
             // QLSinhVien
             // 
@@ -151,12 +139,7 @@
         private Button bt_Sua;
         private Button bt_Xoa;
         private GroupBox groupBox1;
-        private DataGridViewTextBoxColumn txt_MaSV;
-        private DataGridViewTextBoxColumn txt_Name;
-        private DataGridViewTextBoxColumn txt_NgaySinh;
-        private DataGridViewTextBoxColumn txt_Gender;
-        private DataGridViewTextBoxColumn txt_Khoa;
-        private DataGridViewTextBoxColumn txt_DiemTB;
+        private Button bt_Refresh;
 
         public ComboBox Combo_Khoa { get; private set; }
     }

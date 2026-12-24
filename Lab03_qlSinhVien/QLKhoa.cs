@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace Lab03_qlSinhVien
 {
-    public partial class QLKhoaHoc : Form
+    public partial class QLKhoa : Form
     {
-        public QLKhoaHoc()
+        public QLKhoa()
         {
             InitializeComponent();
         }

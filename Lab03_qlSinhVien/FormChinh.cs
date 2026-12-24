@@ -31,7 +31,7 @@ namespace Lab03_qlSinhVien
 
         private void quanLiKhoaHocToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MoFormKhongTrung<QLKhoaHoc>();
+            MoFormKhongTrung<QLKhoa>();
 
         }
 
